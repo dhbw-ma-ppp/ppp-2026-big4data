@@ -1,11 +1,11 @@
-# <Team name>: <what the app is called>
+# Big4Data: Puzzle Chess
 
 <!-- Fill in every section by the milestone (Thu Dec 10). The plan (what, which data, who does
      what) should be here by Fri Dec 4. Delete these comments when you're done. -->
 
 ## What it does
 
-<!-- Two or three sentences: who would use it, and what for. A screenshot helps. -->
+The application gives the player a chess puzzle based on his chosen theme and rating, while tracking his moves
 
 ## How to start it
 
@@ -18,8 +18,7 @@ Run the tests with `uv run pytest`.
 
 ## The data
 
-<!-- Where it comes from (link), its licence, how big it is, and how to get it if it's not in
-     the repository (large files don't belong in git: add a download script instead). -->
+database.lichess.org, CC0.
 
 ### What the data reflects, and what it doesn't
 
@@ -30,7 +29,10 @@ Run the tests with `uv run pytest`.
 
 | Member | GitHub | Main work packages |
 |---|---|---|
-| | | |
+|Oskar|Oska-r| - |
+|Vincent|VincentMoegele| - |
+|Jay|jay-temme| - |
+|Mark|Mark230307| - |
 
 The work packages are on the Project board of this repository. How we work: see
 [WORKFLOW.md](WORKFLOW.md).
