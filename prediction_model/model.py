@@ -12,6 +12,7 @@ COLUMNS = ["Rating", "Moves", "Themes"]
 
 puzzles = load_puzzle_data(FULL_DATA, SAMPLE_SIZE)[COLUMNS]
 
+
 def get_features(puzzles, mlb):
     features = pd.DataFrame(index=puzzles.index)
     features["number_of_moves"] = puzzles["Moves"].str.len()
@@ -30,8 +31,9 @@ def train_model(puzzles):
     mlb.fit(puzzles["Themes"])
 
     features = get_features(puzzles, mlb)
-    label = pd.cut(puzzles["Rating"], bins=[-1, 1199, 1799, 4000],
-                   labels=["easy", "medium", "hard"])
+    label = pd.cut(
+        puzzles["Rating"], bins=[-1, 1199, 1799, 4000], labels=["easy", "medium", "hard"]
+    )
 
     train_features, test_features, train_label, test_label = train_test_split(
         features, label, test_size=0.2, random_state=1, stratify=label
@@ -51,7 +53,6 @@ def predict_difficulty(themes, number_of_moves):
     tree, mlb = train_model(puzzles)
     puzzle = pd.DataFrame({"Themes": [themes], "Moves": [[None] * number_of_moves]})
     return tree.predict(get_features(puzzle, mlb))[0]
-
 
 
 print(predict_difficulty(["fork", "middlegame"], 4))

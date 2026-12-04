@@ -3,6 +3,7 @@ from prediction_model.model import predict_difficulty
 
 app = Flask(__name__)
 
+
 @app.post("/predict")
 def predict():
     number_of_moves = request.form.get("n_moves", type=int)
