@@ -1,4 +1,4 @@
-from reading_data import load_puzzle_data, COLUMNS, DATA_FILE
+from read_data.reading_data import load_puzzle_data, COLUMNS, DATA_FILE
 
 
 def test_load_columns():
