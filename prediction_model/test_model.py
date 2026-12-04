@@ -1,6 +1,6 @@
 import pandas as pd
 import pytest
-from prediction_model.model import make_features, predict_difficulty, rating_to_difficulty
+from prediction_model.model import make_features, predict_difficulty
 from prediction_model.model_flask import app
 
 
