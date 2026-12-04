@@ -12,8 +12,11 @@ COLUMNS = ["Rating", "Moves", "Themes"]
 
 puzzles = load_puzzle_data(FULL_DATA, SAMPLE_SIZE)[COLUMNS]
 
+mlb = MultiLabelBinarizer()
+mlb.fit(puzzles["Themes"])
 
-def get_features(puzzles, mlb):
+
+def get_features(puzzles):
     """Returns a Pandas Data Frame consisting of the puzzle id, the number of moves needed to solve the puzzle and for every theme 0 if the puzzle
     does not have that theme and 1 if it has. These are the features we use to train or prediction models."""
     features = pd.DataFrame(index=puzzles.index)
@@ -29,13 +32,11 @@ def get_features(puzzles, mlb):
     return pd.concat([features, themes], axis=1)
 
 
-def train_model(puzzles, depth = 3):
+def train_model(puzzles, depth=3):
     """Trains the puzzle based on the features of get_features and returns the Decision Tree with the MultiLabelBinarizer to make 0 and 1 columns
     out of themes. The tree predicts the difficulty (easy, medium, hard) of a given number of moves and themes."""
-    mlb = MultiLabelBinarizer()
-    mlb.fit(puzzles["Themes"])
 
-    features = get_features(puzzles, mlb)
+    features = get_features(puzzles)
 
     # The ratings are being assigned to the categories easy, medium and hard
     label = pd.cut(
@@ -55,11 +56,11 @@ def train_model(puzzles, depth = 3):
 
     # The baseline sits around 37% our model at 58%
 
-    return tree, mlb
+    return tree
 
 
 def predict_difficulty(themes, number_of_moves):
     """Given themes and a number of moves, our trained model returns its difficulty prediction (easy, medium, hard)."""
-    tree, mlb = train_model(puzzles)
+    tree = train_model(puzzles)
     puzzle = pd.DataFrame({"Themes": [themes], "Moves": [[None] * number_of_moves]})
-    return tree.predict(get_features(puzzle, mlb))[0]
+    return tree.predict(get_features(puzzle))[0]
