@@ -7,10 +7,11 @@ COLUMNS = ["PuzzleId", "FEN", "Moves", "Rating", "RatingDeviation", "Popularity"
 
 def load_puzzle_data(path):
     puzzle_data = pd.read_csv(
-        path, sep=",", skipinitialspace=True
+        path, sep=",", skipinitialspace=True, usecols=COLUMNS
     )
 
-    puzzle_data = puzzle_data[COLUMNS]
+    puzzle_data["Themes"] = puzzle_data["Themes"].str.split()
+    puzzle_data["OpeningTags"] = puzzle_data["OpeningTags"].str.split()
 
     return puzzle_data
 
