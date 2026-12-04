@@ -7,3 +7,5 @@ __pycache__/
 .streamlit/secrets.toml
 # local databases; commit a script that builds them instead
 *.db
+lichess_db_puzzle.csv
+lichess_db_puzzle.csv.zst
