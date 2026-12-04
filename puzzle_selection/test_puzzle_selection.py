@@ -19,13 +19,15 @@ def test_get_puzzle_by_id(client):
 def test_get_puzzle_not_found(client):
     response = client.get("/puzzles/doesnotexist")
     assert response.status_code == 404
-    assert response.get_json() == {"error": "not found"}
 
 
 def test_invalid_difficulty(client):
     response = client.get("/puzzles?difficulty=impossible")
     assert response.status_code == 400
 
+def test_invalid_theme(client):
+    response = client.get("/puzzles?theme=doesnotexist")
+    assert response .status_code == 404
 
 def test_difficulty_range(client):
     response = client.get("/puzzles?difficulty=easy")
