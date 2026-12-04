@@ -3,8 +3,8 @@ from read_data.reading_data import load_puzzle_data, DATA_FILE
 
 DIFFICULTY_RANGES = {
     "easy": (0, 1199),
-    "medium": (1200,1799),
-    "hard":(1800, 4000),
+    "medium": (1200, 1799),
+    "hard": (1800, 4000),
 }
 
 MAX_DEVIATION = 100
@@ -12,12 +12,14 @@ MAX_DEVIATION = 100
 app = Flask(__name__)
 puzzles = load_puzzle_data(DATA_FILE)
 
+
 @app.get("/puzzles/<puzzle_id>")
 def get_puzzle_by_id(puzzle_id):
     row = puzzles[puzzles["PuzzleId"] == puzzle_id]
     if row.empty:
         return jsonify(error="not found"), 404
     return jsonify(row.iloc[0].to_dict())
+
 
 @app.get("/puzzles")
 def get_puzzle_theme_difficulty():
@@ -29,8 +31,7 @@ def get_puzzle_theme_difficulty():
     low, high = DIFFICULTY_RANGES[difficulty]
 
     selected_puzzles = puzzles[
-        puzzles["Rating"].between(low, high)
-        & (puzzles["RatingDeviation"] <= MAX_DEVIATION)
+        puzzles["Rating"].between(low, high) & (puzzles["RatingDeviation"] <= MAX_DEVIATION)
     ]
 
     if theme:
