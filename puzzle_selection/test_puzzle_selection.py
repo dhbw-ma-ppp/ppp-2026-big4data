@@ -25,9 +25,11 @@ def test_invalid_difficulty(client):
     response = client.get("/puzzles?difficulty=impossible")
     assert response.status_code == 400
 
+
 def test_invalid_theme(client):
     response = client.get("/puzzles?theme=doesnotexist")
-    assert response .status_code == 404
+    assert response.status_code == 404
+
 
 def test_difficulty_range(client):
     response = client.get("/puzzles?difficulty=easy")
