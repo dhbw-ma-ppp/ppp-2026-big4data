@@ -19,8 +19,6 @@ Features include:
 
 ```
 uv sync
-uv run python read_data/reading_data.py
-uv run python statistic_page/puzzle_statistics.py
 uv run main.py
 ```
 
