@@ -15,7 +15,7 @@ def summarize(puzzles):
     rating_sums = Counter()
     # Limit temporary DataFrames to one chunk even for a multi-million-row file.
     for start in range(0, len(puzzles), 50000):
-        chunk = puzzles.iloc[start:start + 50000]
+        chunk = puzzles.iloc[start : start + 50000]
         ratings = pd.to_numeric(chunk["Rating"], errors="coerce")
         deviations = pd.to_numeric(chunk["RatingDeviation"], errors="coerce")
         scores = pd.to_numeric(chunk["Popularity"], errors="coerce")
