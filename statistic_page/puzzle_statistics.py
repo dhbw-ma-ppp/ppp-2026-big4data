@@ -1,9 +1,8 @@
 from collections import Counter, defaultdict
-
+from puzzle_selection.puzzle_selection import MAX_DEVIATION
 import pandas as pd
 
 DIFFICULTY_RANGES = {"easy": (0, 1199), "medium": (1200, 1799), "hard": (1800, 4000)}
-MAX_DEVIATION = 100
 
 
 def summarize(puzzles):

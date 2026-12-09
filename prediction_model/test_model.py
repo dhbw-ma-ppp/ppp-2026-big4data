@@ -1,11 +1,13 @@
 import pandas as pd
 import pytest
 from prediction_model.model import make_features, predict_difficulty
-from prediction_model.model_flask import app
+
+from main import create_app
 
 
 @pytest.fixture
 def client():
+    app = create_app()
     app.config["TESTING"] = True
     with app.test_client() as client:
         yield client
