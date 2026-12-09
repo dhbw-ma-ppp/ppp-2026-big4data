@@ -40,3 +40,20 @@ def test_make_features():
 
 def test_predict_unknown_theme():
     assert predict_difficulty(["notATheme"], 3) in ("easy", "medium", "hard")
+
+
+def test_model_beats_baseline():
+    # test model is only traiend when this test runs
+    from prediction_model.baseline_comparison import (
+        baseline,
+        compare_to_baseline,
+        predict_with_test_model,
+        test_puzzles,
+    )
+
+    sample = test_puzzles.sample(1000, random_state=1)
+    model_accuracy, baseline_accuracy = compare_to_baseline(
+        predict_with_test_model, baseline, sample
+    )
+
+    assert model_accuracy > baseline_accuracy

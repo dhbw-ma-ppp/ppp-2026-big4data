@@ -1,3 +1,4 @@
+import pickle
 from pathlib import Path
 
 import pandas as pd
@@ -8,6 +9,7 @@ from puzzle_selection.rating_to_difficulty import rating_to_difficulty
 
 FULL_DATA = Path(__file__).parent / "lichess_db_puzzle.csv"
 SAMPLE_SIZE = 50_000
+MODEL_FILE = Path(__file__).parent / "trained_model.pkl"
 
 if FULL_DATA.exists():
     puzzles = load_puzzle_data(FULL_DATA, SAMPLE_SIZE)
@@ -36,15 +38,21 @@ def train_model(puzzles, depth=3):
     return tree
 
 
-trained_model = train_model(puzzles)
+if MODEL_FILE.exists():
+    with open(MODEL_FILE, "rb") as file:
+        trained_model = pickle.load(file)
+else:
+    trained_model = train_model(puzzles)
+    with open(MODEL_FILE, "wb") as file:
+        pickle.dump(trained_model, file)
 
 
-def predict_difficulty(themes, number_of_moves):
+def predict_difficulty(themes, number_of_moves, model=trained_model):
     """Returns the predicted difficulty ("easy", "medium" or "hard") of one puzzle."""
     features = make_features(pd.Series([themes]), pd.Series([number_of_moves]))
 
     # reindex() gives a table exactly the columns you list, in that order: columns that are missing are added (filled with fill_value),
     # feature_names_in_ holds the column names of the table the model was trained with, in the same order.
-    features = features.reindex(columns=trained_model.feature_names_in_, fill_value=0)
+    features = features.reindex(columns=model.feature_names_in_, fill_value=0)
 
-    return trained_model.predict(features)[0]
+    return model.predict(features)[0]
