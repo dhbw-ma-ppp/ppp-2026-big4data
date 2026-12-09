@@ -6,13 +6,14 @@ Puzzle Chess is an application that provides chess puzzles based on the player's
 
 The project loads the Lichess puzzle dataset and uses its puzzle ratings, themes, popularity and play counts for filtering and analysis.
 
-Planned features include:
+Features include:
 
-- Selecting puzzles by chess theme
+- selecting puzzles by theme and or difficulty
 - Selecting a difficulty level based on puzzle rating
 - Tracking the player's moves and solving progress
 - Displaying puzzle statistics and theme rankings
 - Visualizing puzzle popularity and difficulty
+- ML Model predict
 
 ## How to start it
 
@@ -20,6 +21,7 @@ Planned features include:
 uv sync
 uv run python read_data/reading_data.py
 uv run python statistic_page/puzzle_statistics.py
+uv run main.py
 ```
 
 Run the tests with `uv run pytest`.
