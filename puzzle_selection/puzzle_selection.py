@@ -1,19 +1,16 @@
-from flask import Flask, jsonify, request
+from flask import Blueprint, jsonify, request
 from read_data.reading_data import load_puzzle_data, DATA_FILE
+from puzzle_selection.rating_to_difficulty import rating_to_difficulty, DIFFICULTIES
 
-DIFFICULTY_RANGES = {
-    "easy": (0, 1199),
-    "medium": (1200, 1799),
-    "hard": (1800, 4000),
-}
 
 MAX_DEVIATION = 100
 
-app = Flask(__name__)
+blueprint = Blueprint("puzzles", __name__)
 puzzles = load_puzzle_data(DATA_FILE)
+puzzle_difficulties = puzzles["Rating"].apply(rating_to_difficulty)
 
 
-@app.get("/puzzles/<puzzle_id>")
+@blueprint.get("/puzzles/<puzzle_id>")
 def get_puzzle_by_id(puzzle_id):
     row = puzzles[puzzles["PuzzleId"] == puzzle_id]
     if row.empty:
@@ -21,17 +18,16 @@ def get_puzzle_by_id(puzzle_id):
     return jsonify(row.iloc[0].to_dict())
 
 
-@app.get("/puzzles")
+@blueprint.get("/puzzles")
 def get_puzzle_theme_difficulty():
     difficulty = request.args.get("difficulty", "easy")
     theme = request.args.get("theme")
 
-    if difficulty not in DIFFICULTY_RANGES:
+    if difficulty not in DIFFICULTIES:
         return jsonify(error="invalid difficulty"), 400
-    low, high = DIFFICULTY_RANGES[difficulty]
 
     selected_puzzles = puzzles[
-        puzzles["Rating"].between(low, high) & (puzzles["RatingDeviation"] <= MAX_DEVIATION)
+        (puzzle_difficulties == difficulty) & (puzzles["RatingDeviation"] <= MAX_DEVIATION)
     ]
 
     if theme:

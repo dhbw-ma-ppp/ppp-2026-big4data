@@ -1,10 +1,10 @@
-from flask import Flask, jsonify, request
+from flask import Blueprint, jsonify, request
 from prediction_model.model import predict_difficulty
 
-app = Flask(__name__)
+blueprint = Blueprint("prediction", __name__)
 
 
-@app.post("/predict")
+@blueprint.post("/predict")
 def predict():
     number_of_moves = request.form.get("n_moves", type=int)
 

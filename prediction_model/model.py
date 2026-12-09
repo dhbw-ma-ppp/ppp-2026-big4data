@@ -4,6 +4,7 @@ import pandas as pd
 from sklearn.tree import DecisionTreeClassifier
 
 from read_data.reading_data import DATA_FILE, load_puzzle_data
+from puzzle_selection.rating_to_difficulty import rating_to_difficulty
 
 FULL_DATA = Path(__file__).parent / "lichess_db_puzzle.csv"
 SAMPLE_SIZE = 50_000
@@ -22,16 +23,6 @@ def make_features(themes, number_of_moves):
     features = themes.str.join("|").str.get_dummies()
     features["number_of_moves"] = number_of_moves
     return features
-
-
-def rating_to_difficulty(rating):
-    """Turns a puzzle rating into "easy", "medium" or "hard"."""
-    if rating < 1200:
-        return "easy"
-    elif rating < 1800:
-        return "medium"
-    else:
-        return "hard"
 
 
 def train_model(puzzles, depth=3):
