@@ -28,4 +28,5 @@ def load_puzzle_data(path, sample_size=None, seed=0):
 
     return puzzle_data
 
+
 puzzles = load_puzzle_data(DATA_FILE)

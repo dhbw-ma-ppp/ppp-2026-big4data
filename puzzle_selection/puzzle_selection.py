@@ -1,12 +1,11 @@
 from flask import Blueprint, jsonify, request
-from read_data.reading_data import load_puzzle_data, DATA_FILE
+from read_data.reading_data import puzzles
 from puzzle_selection.rating_to_difficulty import rating_to_difficulty, DIFFICULTIES
 
 
 MAX_DEVIATION = 100
 
 blueprint = Blueprint("puzzles", __name__)
-puzzles = load_puzzle_data(DATA_FILE)
 puzzle_difficulties = puzzles["Rating"].apply(rating_to_difficulty)
 
 

@@ -1,3 +1,4 @@
+import pickle
 from pathlib import Path
 
 import pandas as pd
@@ -8,6 +9,7 @@ from puzzle_selection.rating_to_difficulty import rating_to_difficulty
 
 FULL_DATA = Path(__file__).parent / "lichess_db_puzzle.csv"
 SAMPLE_SIZE = 50_000
+MODEL_FILE = Path(__file__).parent / "trained_model.pkl"
 
 if FULL_DATA.exists():
     puzzles = load_puzzle_data(FULL_DATA, SAMPLE_SIZE)
@@ -36,7 +38,13 @@ def train_model(puzzles, depth=3):
     return tree
 
 
-trained_model = train_model(puzzles)
+if MODEL_FILE.exists():
+    with open(MODEL_FILE, "rb") as file:
+        trained_model = pickle.load(file)
+else:
+    trained_model = train_model(puzzles)
+    with open(MODEL_FILE, "wb") as file:
+        pickle.dump(trained_model, file)
 
 
 def predict_difficulty(themes, number_of_moves, model=trained_model):

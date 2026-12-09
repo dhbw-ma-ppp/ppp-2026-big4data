@@ -4,11 +4,13 @@ from prediction_model.model import predict_difficulty, train_model
 from puzzle_selection.rating_to_difficulty import rating_to_difficulty
 from read_data.reading_data import puzzles
 
+
 def baseline(themes, number_of_moves):
     """Always returns "easy" as it is the most common difficulty.
     Through testing we found out it beats returning difficulties based on
     their share of all puzzles."""
     return "easy"
+
 
 def compare_to_baseline(ml_model, base_line, puzzles):
     """Returns the accuracy (share of correct predictions) of the model
@@ -40,6 +42,8 @@ def predict_with_test_model(themes, number_of_moves):
 
 
 if __name__ == "__main__":
-    model_accuracy, baseline_accuracy = compare_to_baseline(predict_with_test_model, baseline, test_puzzles)
+    model_accuracy, baseline_accuracy = compare_to_baseline(
+        predict_with_test_model, baseline, test_puzzles
+    )
     print(f"Model accuracy:    {model_accuracy:.1%}")
     print(f"Baseline accuracy: {baseline_accuracy:.1%}")
