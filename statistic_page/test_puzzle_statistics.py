@@ -118,13 +118,16 @@ def test_invalid_popularity_is_excluded_only_from_scores():
     assert popularity == {"easy": 140, "medium": 0, "hard": 0}
     assert counts == {"fork": {"easy": 5, "medium": 2, "hard": 1}}
 
+
 def test_invalid_popularity():
-    puzzles = pd.DataFrame({
-    "Rating": [900, 1000, 1100],
-    "RatingDeviation": [50, 50, 50],
-    "Popularity": [80, 150, None],
-    "Themes": ["fork", "fork", "fork"],
-    })
+    puzzles = pd.DataFrame(
+        {
+            "Rating": [900, 1000, 1100],
+            "RatingDeviation": [50, 50, 50],
+            "Popularity": [80, 150, None],
+            "Themes": ["fork", "fork", "fork"],
+        }
+    )
     bands, popularity, scored, _, _ = summarize(puzzles)
     assert bands["easy"] == 3
     assert scored["easy"] == 1
