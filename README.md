@@ -8,8 +8,8 @@ The project loads the Lichess puzzle dataset and uses its puzzle ratings, themes
 
 Features include:
 
-- selecting puzzles by theme and or difficulty
-- Selecting a difficulty level based on puzzle rating
+- Selecting puzzles by theme and or difficulty
+- Selecting a popularity level based on puzzle rating
 - Tracking the player's moves and solving progress
 - Displaying puzzle statistics and theme rankings
 - Visualizing puzzle popularity and difficulty
