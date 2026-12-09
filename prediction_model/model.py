@@ -39,12 +39,12 @@ def train_model(puzzles, depth=3):
 trained_model = train_model(puzzles)
 
 
-def predict_difficulty(themes, number_of_moves):
+def predict_difficulty(themes, number_of_moves, model=trained_model):
     """Returns the predicted difficulty ("easy", "medium" or "hard") of one puzzle."""
     features = make_features(pd.Series([themes]), pd.Series([number_of_moves]))
 
     # reindex() gives a table exactly the columns you list, in that order: columns that are missing are added (filled with fill_value),
     # feature_names_in_ holds the column names of the table the model was trained with, in the same order.
-    features = features.reindex(columns=trained_model.feature_names_in_, fill_value=0)
+    features = features.reindex(columns=model.feature_names_in_, fill_value=0)
 
-    return trained_model.predict(features)[0]
+    return model.predict(features)[0]

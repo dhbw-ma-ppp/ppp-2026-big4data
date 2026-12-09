@@ -28,6 +28,4 @@ def load_puzzle_data(path, sample_size=None, seed=0):
 
     return puzzle_data
 
-
-if __name__ == "__main__":
-    print(load_puzzle_data(DATA_FILE))
+puzzles = load_puzzle_data(DATA_FILE)
