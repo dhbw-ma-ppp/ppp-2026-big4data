@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1000, initial-scale=1.0">
+    <title>Big4Data</title>
+    <link rel="stylesheet" href="static/style/style.css">
+    <script src="static/scripts/script.js"></script>
+</head>
+<body>
+    <div id="main_page">
+        <h1>
+            Big4Data
+        </h1>
+        <div id="puzzle_page">
+            <h2>
+                puzzles
+            </h2>
+            <div>
+                <h3>
+                    get puzzle by id
+                </h3>
+                <label for="inputId">id:</label>
+                <input id="inputId" type="text" name="inputId">
+                <button id="getPuzzleByIdButton" onclick="getPuzzleById()">get puzzle</button>
+            </div>
+            <div>
+                <h3>
+                    get puzzle by difficulty and theme
+                </h3>
+                <label for="inputTheme">theme:</label>
+                <input id="inputTheme" type="text" name="inputTheme">
+                <label for="inputDifficulty">difficulty:</label>
+                <input id="inputDifficulty" type="text" name="inputDifficulty">
+                <button id="getPuzzleByTaD" onclick="getPuzzleByTaD()">get puzzle</button>
+            </div>
+            <div id="board">
+            </div>
+            <div>
+                <label for="inputMove">move:</label>
+                <input id="inputMove" type="text" name="inputMove">
+                <button id="move" onclick="move()">move</button>
+                <p id="moveFeedback"></p>
+            </div>
+        </div>
+        <div id="predict_page">
+            <h2>
+                predict
+            </h2>
+            <div>
+                <p>
+                    predict the difficulty of a puzzle based on the number of moves needed to complete it and its themes.
+                </p>
+                <form action="/predict" method="post" target="displayPrediction">
+                    <label for="inputNumberMoves">number of moves:</label>
+                    <input id="inputNumberMoves" type="number" min="1" name="n_moves">
+                    <label for="inputThemes">themes:</label>
+                    <select id="inputThemes" multiple name="themes">
+                        <option value="advancedPawn">Advanced pawn</option>
+                        <option value="advantage">Advantage</option>
+                        <option value="anastasiaMate">Anastasia's mate</option>
+                        <option value="arabianMate">Arabian mate</option>
+                        <option value="attackingF2F7">Attacking f2 or f7</option>
+                        <option value="attraction">Attraction</option>
+                        <option value="backRankMate">Back rank mate</option>
+                        <option value="balestraMate">Balestra mate</option>
+                        <option value="blindSwineMate">Blind Swine mate</option>
+                        <option value="bishopEndgame">Bishop endgame</option>
+                        <option value="bodenMate">Boden's mate</option>
+                        <option value="castling">Castling</option>
+                        <option value="capturingDefender">Capture the defender</option>
+                        <option value="collinearMove">Collinear move</option>
+                        <option value="cornerMate">Corner mate</option>
+                        <option value="crushing">Crushing</option>
+                        <option value="discoveredCheck">Discovered check</option>
+                        <option value="doubleBishopMate">Double bishop mate</option>
+                        <option value="dovetailMate">Dovetail mate</option>
+                        <option value="equality">Equality</option>
+                        <option value="kingsideAttack">Kingside attack</option>
+                        <option value="clearance">Clearance</option>
+                        <option value="defensiveMove">Defensive move</option>
+                        <option value="deflection">Deflection</option>
+                        <option value="discoveredAttack">Discovered attack</option>
+                        <option value="doubleCheck">Double check</option>
+                        <option value="endgame">Endgame</option>
+                        <option value="enPassant">En passant</option>
+                        <option value="epauletteMate">Epaulette mate</option>
+                        <option value="exposedKing">Exposed king</option>
+                        <option value="fork">Fork</option>
+                        <option value="hangingPiece">Hanging piece</option>
+                        <option value="hookMate">Hook mate</option>
+                        <option value="interference">Interference</option>
+                        <option value="intermezzo">Intermezzo</option>
+                        <option value="killBoxMate">Kill box mate</option>
+                        <option value="pillsburysMate">Pillsbury's mate</option>
+                        <option value="morphysMate">Morphy's mate</option>
+                        <option value="swallowstailMate">Swallow's tail mate</option>
+                        <option value="triangleMate">Triangle mate</option>
+                        <option value="vukovicMate">Vuković mate</option>
+                        <option value="knightEndgame">Knight endgame</option>
+                        <option value="long">Long puzzle</option>
+                        <option value="master">Master games</option>
+                        <option value="masterVsMaster">Master vs Master games</option>
+                        <option value="mate">Checkmate</option>
+                        <option value="mateIn1">Mate in 1</option>
+                        <option value="mateIn2">Mate in 2</option>
+                        <option value="mateIn3">Mate in 3</option>
+                        <option value="mateIn4">Mate in 4</option>
+                        <option value="mateIn5">Mate in 5 or more</option>
+                        <option value="middlegame">Middlegame</option>
+                        <option value="oneMove">One-move puzzle</option>
+                        <option value="opening">Opening</option>
+                        <option value="operaMate">Opera mate</option>
+                        <option value="pawnEndgame">Pawn endgame</option>
+                        <option value="pin">Pin</option>
+                        <option value="promotion">Promotion</option>
+                        <option value="queenEndgame">Queen endgame</option>
+                        <option value="queenRookEndgame">Queen and Rook</option>
+                        <option value="queensideAttack">Queenside attack</option>
+                        <option value="quietMove">Quiet move</option>
+                        <option value="rookEndgame">Rook endgame</option>
+                        <option value="sacrifice">Sacrifice</option>
+                        <option value="short">Short puzzle</option>
+                        <option value="skewer">Skewer</option>
+                        <option value="smotheredMate">Smothered mate</option>
+                        <option value="superGM">Super GM games</option>
+                        <option value="trappedPiece">Trapped piece</option>
+                        <option value="underPromotion">Underpromotion</option>
+                        <option value="veryLong">Very long puzzle</option>
+                        <option value="xRayAttack">X-Ray attack</option>
+                        <option value="zugzwang">Zugzwang</option>
+                        <option value="mix">Healthy mix</option>
+                        <option value="playerGames">Player games</option>
+                    </select>
+                    <input type="submit">
+                </form>
+                <iframe name="displayPrediction">
+                </iframe>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

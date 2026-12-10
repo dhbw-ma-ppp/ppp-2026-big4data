@@ -1,0 +1,72 @@
+.hidden {
+    display: none;
+}
+
+td.tile {
+    border: solid black;
+    width: 40px;
+    height: 40px;
+}
+
+td.tile.white {
+    background-color: rgb(239, 214, 183);
+}
+
+td.tile.black {
+    background-color: rgb(88, 178, 88);
+}
+
+div.piece {
+    width: 100%;
+    height: 100%;
+    background-position: center;
+    background-size: contain;
+}
+
+div.piece.black.bishop {
+    background-image: url("../assets/chess_pieces/bb.svg");
+}
+
+div.piece.black.king {
+    background-image: url("../assets/chess_pieces/bk.svg");
+}
+
+div.piece.black.queen {
+    background-image: url("../assets/chess_pieces/bq.svg");
+}
+
+div.piece.black.knight {
+    background-image: url("../assets/chess_pieces/bn.svg");
+}
+
+div.piece.black.rook {
+    background-image: url("../assets/chess_pieces/br.svg");
+}
+
+div.piece.black.pawn {
+    background-image: url("../assets/chess_pieces/bp.svg");
+}
+
+div.piece.white.bishop {
+    background-image: url("../assets/chess_pieces/wb.svg");
+}
+
+div.piece.white.king {
+    background-image: url("../assets/chess_pieces/wk.svg");
+}
+
+div.piece.white.queen {
+    background-image: url("../assets/chess_pieces/wq.svg");
+}
+
+div.piece.white.knight {
+    background-image: url("../assets/chess_pieces/wn.svg");
+}
+
+div.piece.white.rook {
+    background-image: url("../assets/chess_pieces/wr.svg");
+}
+
+div.piece.white.pawn {
+    background-image: url("../assets/chess_pieces/wp.svg");
+}
