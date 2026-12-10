@@ -73,8 +73,7 @@ function loadFENToBoard(FEN) {
     }
 
     let setup = FEN.split(` `)[0].split(`/`);
-    playerSide = FEN.split(` `)[1] == `w` ? `white` : `black`;
-
+    
     var rank = 0;
     var file = 0;
     for (let i = 0; i < setup.length; i++) {
@@ -89,7 +88,8 @@ function loadFENToBoard(FEN) {
         }
         rank++;
     }
-
+    
+    playerSide = FEN.split(` `)[1] == `w` ? `black` : `white`;
     enPassantFile = files[FEN.split(` `)[3][0]];
     enPassantRank = ranks[FEN.split(` `)[3][0]];
 
@@ -182,9 +182,11 @@ async function getPuzzleById() {
     let response = await fetch(`/puzzles/${id}`);
     let puzzle = await response.json();
 
+    depth = 0;
     moves = puzzle.Moves;
     
     loadFENToBoard(puzzle.FEN);
+    enemyMove();
 }
 
 async function getPuzzleByTaD() {
@@ -194,9 +196,17 @@ async function getPuzzleByTaD() {
     let response = await fetch(`/puzzles?${difficulty ? `difficulty=`.concat(difficulty) : ``}${difficulty && theme ? `&` : `` }${theme ? `theme=`.concat(theme) : ``}`);
     let puzzle = await response.json();
 
+    depth = 0;
     moves = puzzle.Moves;
 
     loadFENToBoard(puzzle.FEN);
+    enemyMove();
+}
+
+function enemyMove(){
+    setTimeout(function () {
+        updateBoard(moves[depth++]);
+    }, 2000);
 }
 
 function move() {
@@ -219,18 +229,10 @@ function move() {
     
     if (depth == moves.length) {
         moveFeedbackObj.innerText = `congrats, you solved the puzzle!`
+        return;
     }
 
-    // enemy move
-    setTimeout(enemyMove, 2000);
-    
-    function enemyMove(){
-        updateBoard(moves[depth++]);
-        
-        if (depth == moves.length) {
-            moveFeedbackObj.innerText = `congrats, you solved the puzzle!`
-        }
-    }
+    enemyMove();
 }
 
 function updateBoard(move) {
